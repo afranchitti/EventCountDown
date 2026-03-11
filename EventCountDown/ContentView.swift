@@ -9,13 +9,15 @@ import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
-        }
-        .padding()
+        NavigationSplitView {
+                EventsRowView()
+               } detail: {
+                   ContentUnavailableView(
+                       "No Events Found",
+                       systemImage: "exclamationmark.octagon"
+                   )
+                   .foregroundStyle(.secondary)
+               }
     }
 }
 
